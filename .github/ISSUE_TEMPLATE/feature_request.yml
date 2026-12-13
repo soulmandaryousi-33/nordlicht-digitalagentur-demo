@@ -1,0 +1,19 @@
+name: "Feature-Wunsch"
+description: "Neue Funktion für die BIS-Demo vorschlagen"
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: "Geschäftlicher Nutzen"
+      placeholder: "Als Projektleitung möchte ich ..."
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: "Akzeptanzkriterien"
+      placeholder: "- [ ] ..."
+    validations:
+      required: true

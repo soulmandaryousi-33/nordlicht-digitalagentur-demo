@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Nordlicht Digitalagentur – kleines lokales Aufgabenboard für die BIS-Demo." />
+  <title>Nordlicht – Aufgabenboard (BIS Demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">N</div><div><strong>Nordlicht</strong><small>Digitalagentur · BIS-Demo</small></div></div>
+    <span class="environment">● Lokale Beispielanwendung</span>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">PROJEKT- UND AUFGABENMANAGEMENT</p><h1 id="page-title">Teamaufgaben im Überblick.</h1><p class="subtitle">Ein kleines Beispiel für operative Geschäftsprozesse. Aufgaben können lokal angelegt und zwischen <b>Offen</b>, <b>In Bearbeitung</b>, <b>In Prüfung</b> und <b>Erledigt</b> verschoben werden.</p></div>
+      <button id="reset-btn" type="button" class="ghost">↻ Beispieldaten zurücksetzen</button>
+    </section>
+    <section class="stats" aria-label="Kennzahlen">
+      <article class="stat"><span>Aufgaben gesamt</span><strong id="metric-total">0</strong><small>Alle Projekte</small></article>
+      <article class="stat"><span>Offen</span><strong id="metric-open">0</strong><small>Noch nicht begonnen</small></article>
+      <article class="stat"><span>In Prüfung</span><strong id="metric-review">0</strong><small>Warten auf Freigabe</small></article>
+      <article class="stat"><span>Erledigt</span><strong id="metric-done">0</strong><small>Freigegeben</small></article>
+    </section>
+    <section class="workspace" aria-label="Aufgabenverwaltung">
+      <div class="toolbar"><div><h2>Aufgaben</h2><p>Manuelle Statuswechsel · Daten werden nur in diesem Browser gespeichert</p></div>
+        <div class="filters"><label><span class="sr-only">Aufgabe suchen</span><input id="search" type="search" placeholder="Aufgabe suchen …" autocomplete="off" /></label><label><span class="sr-only">Projektfilter</span><select id="project-filter"><option value="">Alle Projekte</option></select></label></div>
+      </div>
+      <div id="board" class="board" aria-live="polite"></div>
+    </section>
+    <section class="new-task" aria-labelledby="form-title"><div class="section-heading"><h2 id="form-title">Neue Aufgabe anlegen</h2><p>Zum Ausprobieren des Datenflusses (BPMN: Aufgabe erfassen → speichern → bearbeiten).</p></div>
+      <form id="task-form"><label>Aufgabentitel<input name="title" maxlength="90" required placeholder="z. B. Login testen" /></label><label>Projekt<select name="project" id="new-project" required></select></label><label>Priorität<select name="priority"><option>Hoch</option><option selected>Mittel</option><option>Niedrig</option></select></label><button class="primary" type="submit">+ Aufgabe erstellen</button></form>
+      <p id="status-message" role="status" class="form-status"></p>
+    </section>
+    <footer><span>🎓 Unterrichtsbeispiel · Betriebliche Informationssysteme</span><span>Alle Projekte, Namen und Aufgaben sind fiktiv. Keine echte GitHub- oder Notion-Synchronisation.</span></footer>
+  </main>
+</body>
+</html>
